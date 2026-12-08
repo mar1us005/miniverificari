@@ -1,0 +1,14 @@
+# Date locale, copii de siguranta si setari cu parole: nu se pun in depozit
+data/
+Data/
+dist/
+analysis/
+app/runtime/
+*.gdb
+*.GDB
+*.fbk
+*.sqlite3
+conexiune-tn.json
+Tn.ini
+__pycache__/
+*.pyc
