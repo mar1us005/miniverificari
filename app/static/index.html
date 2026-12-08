@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#171719">
+  <title>MiniVerificări · Verificări agenți TN</title>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/tn-settings.css">
+  <link rel="stylesheet" href="/product-creation.css">
+  <link rel="stylesheet" href="/catalog-management.css">
+  <link rel="stylesheet" href="/dashboard.css">
+  <link rel="stylesheet" href="/module-navigation.css">
+  <script src="/app.js" defer></script>
+  <script src="/tn-settings.js" defer></script>
+  <script src="/history.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a href="/" class="brand" aria-label="Pagina principală"><span class="brand-mark"><img src="/app-icon.png" alt="" width="40" height="40"></span><span>MiniVerificări<small>Verificări agenți TN</small></span></a>
+    <nav id="module-navigation" class="application-modules" aria-label="Modulele aplicației"></nav>
+    <div class="topbar-right"><button class="button quiet database-button" id="open-settings"><span class="database-dot"></span><span id="database-label">Conectare…</span><span class="chevron">⌄</span></button></div>
+  </header>
+  <div id="global-error" class="global-error" role="alert" hidden></div>
+    <main id="suppliers-module" class="app-layout" data-application-module="suppliers">
+    <aside class="sidebar">
+      <section class="upload-panel" aria-labelledby="upload-title">
+        <h1 id="upload-title">Importă bilanțul</h1>
+        <label class="field-label" for="supplier-input">Furnizor</label>
+        <select id="supplier-input"><option value="">Detectare automată</option></select>
+        <label class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Alege fișierul Excel">
+          <input type="file" id="file-input" accept=".xls,.xlsx" hidden>
+          <svg width="30" height="34" viewBox="0 0 30 34" fill="none" aria-hidden="true"><path d="M6 1h11l8 8v23H6z" stroke="currentColor" stroke-width="1.5"/><path d="M17 1v9h8M11 20h10M11 25h7" stroke="currentColor" stroke-width="1.5"/></svg>
+          <strong id="file-name">Alege fișierul Excel</strong><span id="file-meta">sau trage-l aici</span><span class="file-types">XLS · XLSX</span>
+        </label>
+        <button id="analyze-button" class="button primary full" disabled>Analizează <span aria-hidden="true">→</span></button>
+        <div id="analyze-progress" class="progress-message" role="status" hidden><span class="spinner"></span><span>Se analizează bilanțul…</span></div>
+        
+      </section>
+      <section id="recent-section" class="recent-section" hidden><div class="section-caption">RECENTE</div><div id="recent-runs"></div></section>
+      
+    </aside>
+
+    <div class="workspace">
+      <div class="module-workspace-header"><div class="module-workspace-context"><span class="module-workspace-title">Furnizori</span><span class="context-tag currency-tag">USD</span><span class="context-tag" id="cash-label">Casa USD</span></div><nav class="module-subnav" aria-label="Funcții Furnizori"><button class="nav-button active" id="nav-dashboard" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3h6v6H3zM12 3h5v6h-5zM3 12h6v5H3zM12 12h5v5h-5z"/></svg>Prezentare</button><button class="nav-button" id="nav-import" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2.5h8l4 4V18H4zM12 2.5V7h4M7 11h6M7 14h5"/></svg>Intrări și plăți</button><button class="nav-button" id="open-catalog" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h6l2 2h8v10H2zM2 5V3h6l2 2M5 10h10M5 13h7"/></svg>Nomenclator</button></nav></div>
+      <section id="welcome" class="welcome dashboard" aria-labelledby="dashboard-title">
+        <div class="dashboard-heading"><div><h2 id="dashboard-title">Tablou de bord</h2></div><span class="dashboard-company">DemoTrade SRL</span></div>
+        <div class="dashboard-stats" aria-label="Date din baza selectată">
+          <article class="dashboard-stat"><div class="dashboard-stat-label"><span>Produse</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Zm-8 4.5 8 4.6 8-4.6M12 12v9M8 5.3l8 4.5"/></svg></div><strong id="dashboard-products">—</strong></article>
+          <article class="dashboard-stat"><div class="dashboard-stat-label"><span>Categorii</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V5h6l2 2h10v13H3V7Zm0 3h18"/></svg></div><strong id="dashboard-categories">—</strong></article>
+          <article class="dashboard-stat"><div class="dashboard-stat-label"><span>Furnizori import</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 9v-2a6 6 0 0 1 12 0v2M16 4a4 4 0 0 1 0 7m2 3a5 5 0 0 1 4 5v1"/></svg></div><strong id="dashboard-suppliers">—</strong><span class="dashboard-stat-caption">Ultra · Accent</span></article>
+        </div>
+
+        <section id="import-history" class="change-section history-section" hidden><h3>Istoric înregistrări în TN</h3><div class="change-table-wrap"><table class="change-table"><thead><tr><th>Data</th><th>Agent / fișier</th><th>Stare</th><th class="num">Doc.</th><th class="num">Produse noi</th><th class="num">Sold TN după</th><th class="num">Sold raport</th><th>Sold</th><th>Copie de siguranță</th></tr></thead><tbody id="import-history-body"></tbody></table></div></section>
+      </section>
+
+      <section id="analysis" hidden>
+        <div class="analysis-heading"><div><div class="eyebrow" id="analysis-period"></div><h2 id="analysis-title"></h2><p id="analysis-file" class="muted"></p></div><div class="heading-actions"><span id="save-state" class="save-state" role="status"></span><button id="export-run" class="button" type="button">Export Excel</button><button id="save-draft" class="button">Salvează</button></div></div>
+        <div class="summary-strip" id="summary-strip"></div>
+        <div id="warnings" class="warnings" hidden></div>
+        <div class="review-toolbar"><div class="tabs" id="status-tabs" role="tablist" aria-label="Starea documentelor"></div><div class="search-box"><svg viewBox="0 0 20 20" width="17" height="17" fill="none" aria-hidden="true"><circle cx="8.3" cy="8.3" r="5.5" stroke="currentColor" stroke-width="1.5"/><path d="m12.4 12.4 4.4 4.4" stroke="currentColor" stroke-width="1.5"/></svg><input type="search" id="document-search" placeholder="Număr, articol, produs…" aria-label="Caută documente"></div></div>
+        <div class="review-grid" id="review-grid">
+          <section class="document-list" aria-label="Documente din bilanț"><div class="list-caption"><label class="select-all-label"><input type="checkbox" id="select-all"> Selectează vizibile</label><span id="visible-count"></span></div><div class="document-table-wrap"><table class="document-table"><thead><tr><th class="checkbox-cell"><span class="sr-only">Selectat</span></th><th>Document / dată</th><th class="num">USD</th><th>Stare</th></tr></thead><tbody id="document-body"></tbody></table></div><div id="filter-empty" class="filter-empty" hidden>Niciun document nu corespunde filtrului.</div></section>
+          <section id="document-detail" class="document-detail" aria-label="Detaliile documentului"></section>
+        </div>
+        <div class="apply-bar"><div><strong id="selection-summary"></strong><p id="selection-detail"></p></div><button id="apply-button" class="button primary">Verifică și aplică <span aria-hidden="true">→</span></button></div>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="product-dialog" class="modal product-modal">
+    <div class="modal-heading"><div><h2>Alege produsul din TN</h2></div><button class="icon-button" data-close="product-dialog" aria-label="Închide">×</button></div>
+    <div class="source-product"><span id="mapping-source-article" class="code"></span><p id="mapping-source-name"></p></div>
+    <div class="modal-tabs"><button id="catalog-tab" class="active" type="button">Din nomenclator</button><button id="new-product-tab" type="button">Creează produs</button></div>
+    <div id="catalog-pane"><div class="catalog-search-row"><input type="search" id="product-search" class="full" placeholder="Caută după cod sau denumire" aria-label="Caută produsul în nomenclator"></div><div class="catalog-layout mapping-catalog-layout"><aside class="category-sidebar"><div class="pane-caption">Categorii</div><div id="mapping-category-tree" class="category-tree" role="tree" aria-label="Grupe de produse TN"></div></aside><div class="catalog-products"><div id="mapping-breadcrumb" class="catalog-breadcrumb"></div><div class="catalog-results" id="catalog-results" role="list"></div><p id="catalog-count" class="small muted"></p></div></div></div>
+    <form id="new-product-pane" hidden>
+      <div class="new-product-body">
+      <div class="form-grid"><div><div class="product-field-heading"><label for="new-product-code">Cod produs</label><button id="regenerate-product-code" class="field-action" type="button">Cod automat</button></div><input id="new-product-code" class="full" name="code" maxlength="25" required autocomplete="off" aria-describedby="new-product-code-hint"><p id="new-product-code-hint" class="field-help">Cod automat · seria PRO</p></div><div><div class="product-field-heading"><label for="new-product-folder">Categorie</label><button id="new-product-add-folder" class="field-action" type="button">Categorie nouă</button></div><select id="new-product-folder" class="full"><option value="">Fără grupă</option></select></div></div><div id="new-product-category-path" class="category-path-hint">Produsul va fi creat la rădăcina nomenclatorului.</div>
+      <div class="product-field-heading"><label for="new-product-name">Denumire produs</label><button id="regenerate-product-name" class="field-action" type="button">Propune din nou</button></div><textarea id="new-product-name" rows="3" maxlength="250" required aria-describedby="new-product-name-hint"></textarea><div class="product-field-help"><span id="new-product-name-hint">Denumire editabilă</span><span><span id="name-length">0</span> / 250</span></div>
+      <p id="product-suggestion-status" class="field-help" role="status" aria-live="polite"></p>
+      <div class="form-grid"><label>Unitate<select id="new-product-unit"></select></label><label>Tip produs<select id="new-product-type"></select></label></div><label class="checkbox-label serial-checkbox"><input id="new-product-serial" type="checkbox" checked> Evidență cu numere de serie</label>
+      <p class="info-note">Creare la aplicarea importului</p><p id="new-product-error" class="field-error" role="alert" hidden></p>
+      </div><div class="product-prepare-footer"><button id="prepare-new-product" class="button primary" type="submit">Folosește produsul</button></div>
+    </form>
+    <label class="checkbox-label mapping-repeat"><input id="repeat-mapping" type="checkbox" checked> Folosește pentru toate pozițiile cu acest articol</label>
+  </dialog>
+
+  <dialog id="catalog-dialog" class="modal catalog-modal">
+    <div class="modal-heading"><div><h2>Produse și categorii</h2><p id="catalog-source-label" class="small muted"></p></div><button class="icon-button" data-close="catalog-dialog" aria-label="Închide nomenclatorul">×</button></div>
+    <div class="catalog-management-actions"><button id="catalog-add-product" class="button primary" type="button">Produs nou</button><button id="catalog-add-folder" class="button" type="button">Categorie nouă</button><button id="catalog-edit-folder" class="button" type="button" disabled>Editează categoria</button><label class="checkbox-label catalog-show-disabled"><input id="catalog-show-disabled" type="checkbox" checked> Arată și dezactivate</label></div>
+    <div class="catalog-search-row"><input type="search" id="catalog-browser-search" class="full" placeholder="Cod sau denumire" aria-label="Caută în nomenclator"></div>
+    <div id="catalog-integrity-warning" class="detail-note" hidden></div>
+    <div class="catalog-layout browser-catalog-layout"><aside class="category-sidebar"><div class="pane-caption">Categorii</div><div id="catalog-category-tree" class="category-tree" role="tree" aria-label="Ierarhia grupelor de produse"></div></aside><section class="catalog-products"><div id="catalog-browser-breadcrumb" class="catalog-breadcrumb"></div><div class="catalog-table-wrap"><table class="catalog-table"><thead><tr><th>Cod / denumire produs</th><th>Grupă</th><th>Unitate</th><th><span class="sr-only">Acțiuni</span></th></tr></thead><tbody id="catalog-browser-body"></tbody></table></div><div class="catalog-browser-footer"><span id="catalog-browser-count"></span></div></section></div>
+  </dialog>
+
+  <dialog id="catalog-edit-dialog" class="modal catalog-edit-modal">
+    <div class="modal-heading"><div><h2 id="catalog-edit-title">Produs nou</h2></div><button id="catalog-edit-close" class="icon-button" data-close="catalog-edit-dialog" aria-label="Închide editorul">×</button></div>
+    <form id="catalog-edit-form">
+      <div class="catalog-edit-body">
+      <div class="product-field-heading"><label for="catalog-edit-name">Denumire</label><button id="catalog-edit-suggest-name" class="field-action" type="button">Propune denumirea</button></div><textarea id="catalog-edit-name" rows="2" maxlength="250" required></textarea>
+      <div class="form-grid"><div><div class="product-field-heading"><label id="catalog-edit-code-caption" for="catalog-edit-code">Cod produs</label><button id="catalog-edit-auto-code" class="field-action" type="button">Cod automat</button></div><input id="catalog-edit-code" class="full" maxlength="25" autocomplete="off"></div><label><span id="catalog-edit-parent-caption">Categorie</span><select id="catalog-edit-parent" class="full"></select></label></div>
+      <p id="catalog-edit-category-hint" class="field-help"></p><p id="catalog-edit-usage" class="detail-note" hidden></p>
+      <div class="catalog-editor-properties catalog-primary-properties"><label>Unitate<select id="catalog-edit-unit" class="full"></select></label><label>TVA<select id="catalog-edit-vat" class="full"></select></label></div>
+      <div class="catalog-editor-flags"><label id="catalog-edit-serial-field" class="checkbox-label"><input id="catalog-edit-serial" type="checkbox" checked> Evidență cu numere de serie</label><label id="catalog-edit-serial-default-field" hidden>Serii implicite în categorie<select id="catalog-edit-serial-default"><option value="">Moștenit</option><option value="true">Cu numere de serie</option><option value="false">Fără numere de serie</option></select></label><label class="checkbox-label"><input id="catalog-edit-disabled" type="checkbox"> Dezactivat</label><label class="catalog-sort-field">Ordine în listă<input id="catalog-edit-order" type="number" step="1" placeholder="Automată"></label></div>
+      <details class="catalog-extra-details"><summary>Date suplimentare</summary><div class="form-grid"><label>Tip produs<select id="catalog-edit-type" class="full"></select></label></div><div id="catalog-text-product-fields" class="catalog-editor-properties"><label>Cod furnizor<input id="catalog-edit-vendor-code" maxlength="30" class="full"></label><label>Cod de bare<input id="catalog-edit-barcode" maxlength="30" class="full"></label><label>Part number<input id="catalog-edit-part-number" maxlength="20" class="full"></label><label>Articol<input id="catalog-edit-article" maxlength="20" class="full"></label><label>Denumire scurtă<input id="catalog-edit-short-name" maxlength="60" class="full"></label></div><label>Descriere<textarea id="catalog-edit-description" rows="3" maxlength="10000"></textarea></label></details>
+      <p id="catalog-edit-target" class="info-note"></p><p id="catalog-edit-error" class="field-error" role="alert" hidden></p><div id="catalog-edit-progress" class="progress-message" role="status" hidden><span class="spinner"></span><span id="catalog-edit-progress-text">Se salvează nomenclatorul…</span></div>
+      </div>
+      <div class="catalog-editor-footer"><button id="catalog-edit-delete" class="button danger" type="button" hidden>Șterge</button><div class="modal-actions"><button id="catalog-edit-cancel" class="button" type="button" data-close="catalog-edit-dialog">Anulează</button><button id="catalog-edit-save" class="button primary" type="submit">Salvează</button></div></div>
+    </form>
+  </dialog>
+
+  <dialog id="catalog-delete-dialog" class="modal confirm-modal"><div class="modal-heading"><h2>Șterge din nomenclator</h2><button id="catalog-delete-close" class="icon-button" data-close="catalog-delete-dialog" aria-label="Închide confirmarea">×</button></div><p id="catalog-delete-description"></p><p class="info-note">Pot fi șterse doar pozițiile neutilizate și categoriile fără produse sau subcategorii.</p><p id="catalog-delete-error" class="field-error" role="alert" hidden></p><div class="modal-actions"><button id="catalog-delete-cancel" class="button" type="button" data-close="catalog-delete-dialog">Păstrează</button><button id="catalog-delete-confirm" class="button danger" type="button">Șterge</button></div></dialog>
+
+  <dialog id="confirm-dialog" class="modal confirm-modal change-modal"><div class="modal-heading"><div><h2>Toate schimbările înainte de înregistrare</h2></div><button class="icon-button" data-close="confirm-dialog" aria-label="Închide">×</button></div><div id="confirmation-content"></div><div id="apply-error" class="form-error" role="alert" hidden></div><div id="apply-progress" class="progress-message" role="status" hidden><span class="spinner"></span><span>Documentele se verifică și se înregistrează…</span></div><div class="modal-actions"><button class="button" data-close="confirm-dialog">Înapoi</button><button id="confirm-apply" class="button primary" disabled>Înregistrează în TN</button></div></dialog>
+  <dialog id="apply-result-dialog" class="modal confirm-modal change-modal"><div class="modal-heading"><div><h2>Rezultatul înregistrării</h2></div><button class="icon-button" data-close="apply-result-dialog" aria-label="Închide">×</button></div><div id="apply-result-content"></div><div class="modal-actions"><button class="button primary" data-close="apply-result-dialog">Închide</button></div></dialog>
+
+  <dialog id="settings-dialog" class="modal settings-modal tn-settings" aria-labelledby="tn-settings-title">
+    <div class="modal-heading"><div><h2 id="tn-settings-title">Conexiunea la baza TN</h2><p class="small muted">Aplicația lucrează direct în baza TN prin serviciul Firebird de pe acest server.</p></div><button class="icon-button" type="button" data-close="settings-dialog" aria-label="Închide">×</button></div>
+    <form id="settings-form" autocomplete="off">
+      <div id="tn-status" class="tn-status" role="status"></div>
+      <label class="field-label" for="tn-folder">Folderul bazei TN</label><input id="tn-folder" class="full" placeholder="D:\Tn\Data">
+      <label class="field-label" for="tn-database-path">Fișierul bazei (.GDB)</label><input id="tn-database-path" class="full" list="tn-candidates" placeholder="D:\Tn\Data\TN.GDB"><datalist id="tn-candidates"></datalist>
+      <label class="field-label" for="tn-ini-path">Fișierul Tn.ini</label><input id="tn-ini-path" class="full" placeholder="D:\Tn\Tn.ini">
+      <div class="tn-actions"><button id="tn-import-ini" class="button primary" type="button">Preia automat din Tn.ini</button><span class="small muted">Recomandat: folosește contul TN existent, fără să tastezi parole.</span></div>
+      <details id="tn-manual"><summary>Setare manuală Firebird</summary>
+        <div class="tn-row"><label>Server Firebird<input id="tn-host" class="full" value="127.0.0.1"></label><label>Port<input id="tn-port" class="full" type="number" min="1" max="65535" value="3050"></label></div>
+        <label class="field-label" for="tn-user">Utilizator Firebird</label><input id="tn-user" class="full">
+        <label class="field-label" for="tn-password">Parolă Firebird</label><input id="tn-password" class="full" type="password" autocomplete="new-password" placeholder="Neschimbată dacă rămâne goală">
+        <label class="field-label" for="tn-alias">Alias bază (opțional)</label><input id="tn-alias" class="full">
+        <div class="tn-actions"><button id="tn-test" class="button" type="button">Testează</button><button id="save-settings" class="button primary" type="submit">Salvează și conectează</button></div>
+      </details>
+      <p id="settings-message" class="tn-message" role="status" hidden></p>
+      <p id="settings-error" class="field-error" role="alert" hidden></p>
+      <div id="tn-progress" class="progress-message" role="status" hidden><span class="spinner"></span><span>Se verifică conexiunea TN…</span></div>
+      <div class="modal-actions"><button class="button" type="button" data-close="settings-dialog">Închide</button></div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>

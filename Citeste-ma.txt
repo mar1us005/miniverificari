@@ -1,0 +1,70 @@
+MINIVERIFICARI - VERIFICARI AGENTI TN (SERVER, PRIN RDP)
+
+Ce face
+- Incarci actul de verificare (bilant) primit de la furnizor (.xls/.xlsx, Ultra sau Accent).
+- Aplicatia il compara cu baza TN: documente existente, noi, de redactat, de verificat,
+  documente TN fara corespondent, sold initial, sold final si sold dupa import.
+- Legi produsele furnizorului de produsele din TN (sugestii, istoric, manual);
+  legaturile se memoreaza pentru urmatoarele verificari.
+- Creezi produse noi (cod si denumire propuse in stilul TN, categorie propusa).
+- Nomenclator TN: vezi, editezi si stergi produse si categorii (doar cele neutilizate).
+- Inregistrezi in TN documentele selectate: receptii noi, completarea receptiilor fara
+  valoare, plati USD din Casa USD, produsele noi. Inainte de orice scriere se face
+  automat o copie de siguranta (gbak) in data\backups. Totul intr-o singura tranzactie:
+  la eroare nu se modifica nimic. Documentele deja importate nu se dubleaza.
+- Ciornele se salveaza automat; verificarile anterioare apar la "Recente".
+- Inainte de inregistrare apare ecranul "Toate schimbarile": verificarea soldului in USD
+  (sold TN dupa inregistrare fata de soldul din raportul agentului), fiecare document cu
+  produsele lui, produsele noi si ce s-a rezolvat automat. Daca soldul nu coincide,
+  inregistrarea cere confirmare explicita.
+- Produse rezolvate automat: daca un produs pregatit ca nou exista deja in TN cu aceeasi
+  denumire, se foloseste produsul existent; acelasi produs pregatit de mai multe ori se
+  creeaza o singura data; un cod automat ocupat intre timp primeste urmatorul cod liber.
+  La analiza, pozitiile cu denumire identica unui produs TN se asociaza automat.
+- Dupa inregistrare, soldul in USD este recitit din TN si comparat din nou cu raportul.
+- Export Excel al verificarii (butonul "Export Excel"): solduri, documente, produse,
+  inregistrari. Istoricul inregistrarilor apare pe Tabloul de bord.
+
+Acces
+- Aplicatia ruleaza DOAR pe acest calculator (127.0.0.1:8770). Nu se poate intra de pe
+  alte PC-uri; se foloseste prin RDP pe server. Nu are parole proprii.
+
+INSTALARE (o singura data)
+1. Copiaza arhiva pe server prin RDP si extrage folderul MiniVerificari oriunde
+   (ex. D:\MiniVerificari). Calea nu este fixa.
+   Toti utilizatorii care folosesc aplicatia trebuie sa aiba drept de scriere (Modify)
+   pe folderul MiniVerificari (acolo se creeaza folderul data).
+2. Dublu-clic pe Instaleaza.cmd (nu necesita administrator).
+   Se creeaza scurtatura "MiniVerificari" pe desktop si aplicatia porneste.
+   Fiecare utilizator RDP care vrea scurtatura ruleaza o data Instaleaza.cmd.
+3. La prima deschidere aplicatia cauta singura D:\Tn\Tn.ini si baza din D:\Tn\Data.
+   Daca nu se conecteaza, se deschide fereastra "Conexiunea la baza TN":
+   - verifica folderul (D:\Tn\Data), fisierul bazei (TN.GDB) si Tn.ini (D:\Tn\Tn.ini);
+   - apasa "Preia automat din Tn.ini" (foloseste contul TN existent, fara parole tastate);
+   - sau completeaza manual utilizatorul/parola Firebird la "Setare manuala Firebird".
+   Conexiunea poate fi schimbata oricand din butonul din dreapta sus.
+
+FOLOSIRE
+- Dublu-clic pe scurtatura MiniVerificari de pe desktop. Daca serverul local nu ruleaza,
+  porneste automat; apoi se deschide fereastra aplicatiei (Microsoft Edge, mod aplicatie).
+- Opreste.cmd opreste serverul local (nu este necesar in mod obisnuit).
+
+ACTUALIZARE (si de la versiunea 1.0.0 la 1.1.0)
+1. Ruleaza Opreste.cmd.
+2. Extrage noua arhiva peste folder, acceptand inlocuirea fisierelor.
+   Folderul data (conexiunea TN, istoricul, mapari, copii de siguranta) nu face parte din
+   arhiva si ramane neschimbat.
+3. Porneste din nou din scurtatura.
+
+RESTAURARE DIN COPIA DE SIGURANTA (doar daca este nevoie)
+Copiile sunt in data\backups\AAAALLZZ-OOMMSS-<id>.fbk, create inainte de fiecare
+inregistrare in TN si de fiecare modificare a nomenclatorului. Restaurarea se face de
+administratorul TN cu gbak (-c) dupa oprirea TN, ca la orice restaurare Firebird.
+
+FISIERE
+- data\conexiune-tn.json : conexiunea TN (contine parola Firebird; nu o trimite nimanui).
+- data\state.sqlite3     : verificari, ciorne, mapari produse, jurnal importuri.
+- data\logs\server.log   : jurnalul serverului local.
+- data\backups           : copii de siguranta .fbk.
+
+Pachetul nu contine baze TN, rapoarte, parole sau chei.

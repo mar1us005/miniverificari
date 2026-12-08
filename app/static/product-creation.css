@@ -1,0 +1,9 @@
+.product-field-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 6px 14px; margin-bottom: 7px; font-size: 12px; }
+.product-field-heading label { margin: 0; }
+.field-action { padding: 0; border: 0; background: transparent; color: var(--accent); font-size:12px; line-height: 1.5; }
+.field-action:hover { color: var(--accent-hover); text-decoration: underline; }
+.product-field-help { display: flex; justify-content: space-between; gap: 12px; margin: 5px 0 15px; color: var(--muted); font-size:12px; }
+.product-field-help > span:last-child { white-space: nowrap; }
+#new-product-code-hint { margin-bottom: 0; }
+#product-suggestion-status { margin: 0 0 15px; color: var(--accent); }
+#product-suggestion-status:empty { display: none; }
